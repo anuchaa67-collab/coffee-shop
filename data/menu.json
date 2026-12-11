@@ -1,0 +1,6 @@
+[
+  { "id": 1, "name": "Americano", "type": "hot", "price": 55, "available": true },
+  { "id": 2, "name": "Iced Latte", "type": "iced", "price": 65, "available": true },
+  { "id": 3, "name": "Espresso", "type": "hot", "price": 50, "available": false },
+  { "id": 4, "name": "Mocha Frappe", "type": "frappe", "price": 80, "available": true }
+]
