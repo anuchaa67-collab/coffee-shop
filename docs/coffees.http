@@ -1,0 +1,47 @@
+### กำหนด URL ของ API
+@baseUrl = http://localhost:8081/api
+
+### 1. อ่านเมนูกาแฟทั้งหมด (200)
+GET {{baseUrl}}/coffees
+
+### 2. อ่านเมนูกาแฟ id 1 (200)
+GET {{baseUrl}}/coffees/1
+
+### 3. เพิ่มเมนูกาแฟ (201)
+POST {{baseUrl}}/coffees
+Content-Type: application/json
+
+{
+  "name": "Vanilla Latte",
+  "type": "iced",
+  "price": 75,
+  "description": "ลาเต้วานิลลา",
+  "available": true
+}
+
+### 4. แก้ไขเมนูกาแฟ id 1 (200)
+PATCH {{baseUrl}}/coffees/1
+Content-Type: application/json
+
+{
+  "available": false,
+  "price": 55
+}
+
+### 5. ลบเมนูกาแฟ id 3 (200)
+DELETE {{baseUrl}}/coffees/3
+
+### กรณีผิดพลาด: POST ข้อมูลไม่ครบ (400)
+POST {{baseUrl}}/coffees
+Content-Type: application/json
+
+{
+  "name": "Missing Price",
+  "type": "hot"
+}
+
+### กรณีผิดพลาด: GET id ที่ไม่มี (404)
+GET {{baseUrl}}/coffees/9999
+
+### กรณีผิดพลาด: DELETE id ที่ไม่มี (404)
+DELETE {{baseUrl}}/coffees/9999
